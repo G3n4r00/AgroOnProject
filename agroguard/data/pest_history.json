@@ -1,0 +1,632 @@
+[
+  {
+    "date": "2026-04-13",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-14",
+    "field_id": "F1",
+    "pest_type": "whitefly",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-15",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-16",
+    "field_id": "F1",
+    "pest_type": "aphid",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-17",
+    "field_id": "F1",
+    "pest_type": "aphid",
+    "severity": "high",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-18",
+    "field_id": "F1",
+    "pest_type": "whitefly",
+    "severity": "high",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-19",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-20",
+    "field_id": "F1",
+    "pest_type": "aphid",
+    "severity": "high",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-21",
+    "field_id": "F1",
+    "pest_type": "whitefly",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-22",
+    "field_id": "F1",
+    "pest_type": "whitefly",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-23",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-24",
+    "field_id": "F1",
+    "pest_type": "aphid",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-25",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-26",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-27",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-28",
+    "field_id": "F1",
+    "pest_type": "whitefly",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-29",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-30",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-01",
+    "field_id": "F1",
+    "pest_type": "aphid",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-02",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-03",
+    "field_id": "F1",
+    "pest_type": "aphid",
+    "severity": "critical",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-04",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-05",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-06",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-07",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-08",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-09",
+    "field_id": "F1",
+    "pest_type": "whitefly",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-10",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-11",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-12",
+    "field_id": "F1",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-13",
+    "field_id": "F2",
+    "pest_type": "aphid",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-14",
+    "field_id": "F2",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-15",
+    "field_id": "F2",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-16",
+    "field_id": "F2",
+    "pest_type": "aphid",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-17",
+    "field_id": "F2",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-18",
+    "field_id": "F2",
+    "pest_type": "whitefly",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-19",
+    "field_id": "F2",
+    "pest_type": "aphid",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-20",
+    "field_id": "F2",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-21",
+    "field_id": "F2",
+    "pest_type": "aphid",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-22",
+    "field_id": "F2",
+    "pest_type": "spider_mite",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-23",
+    "field_id": "F2",
+    "pest_type": "aphid",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-24",
+    "field_id": "F2",
+    "pest_type": "aphid",
+    "severity": "high",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-25",
+    "field_id": "F2",
+    "pest_type": "aphid",
+    "severity": "high",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-26",
+    "field_id": "F2",
+    "pest_type": "spider_mite",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-27",
+    "field_id": "F2",
+    "pest_type": "aphid",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-28",
+    "field_id": "F2",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-29",
+    "field_id": "F2",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-30",
+    "field_id": "F2",
+    "pest_type": "aphid",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-01",
+    "field_id": "F2",
+    "pest_type": "whitefly",
+    "severity": "high",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-02",
+    "field_id": "F2",
+    "pest_type": "spider_mite",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-03",
+    "field_id": "F2",
+    "pest_type": "aphid",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-04",
+    "field_id": "F2",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-05",
+    "field_id": "F2",
+    "pest_type": "aphid",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-06",
+    "field_id": "F2",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-07",
+    "field_id": "F2",
+    "pest_type": "aphid",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-08",
+    "field_id": "F2",
+    "pest_type": "aphid",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-09",
+    "field_id": "F2",
+    "pest_type": "aphid",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-10",
+    "field_id": "F2",
+    "pest_type": "spider_mite",
+    "severity": "high",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-11",
+    "field_id": "F2",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-12",
+    "field_id": "F2",
+    "pest_type": "aphid",
+    "severity": "high",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-13",
+    "field_id": "F3",
+    "pest_type": "spider_mite",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-14",
+    "field_id": "F3",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-15",
+    "field_id": "F3",
+    "pest_type": "aphid",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-16",
+    "field_id": "F3",
+    "pest_type": "aphid",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-17",
+    "field_id": "F3",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-18",
+    "field_id": "F3",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-19",
+    "field_id": "F3",
+    "pest_type": "aphid",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-20",
+    "field_id": "F3",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-21",
+    "field_id": "F3",
+    "pest_type": "aphid",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-22",
+    "field_id": "F3",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-23",
+    "field_id": "F3",
+    "pest_type": "aphid",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-24",
+    "field_id": "F3",
+    "pest_type": "aphid",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-25",
+    "field_id": "F3",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-26",
+    "field_id": "F3",
+    "pest_type": "aphid",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-27",
+    "field_id": "F3",
+    "pest_type": "whitefly",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-28",
+    "field_id": "F3",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-29",
+    "field_id": "F3",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-04-30",
+    "field_id": "F3",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-01",
+    "field_id": "F3",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-02",
+    "field_id": "F3",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-03",
+    "field_id": "F3",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-04",
+    "field_id": "F3",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-05",
+    "field_id": "F3",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-06",
+    "field_id": "F3",
+    "pest_type": "spider_mite",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-07",
+    "field_id": "F3",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-08",
+    "field_id": "F3",
+    "pest_type": "none",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-09",
+    "field_id": "F3",
+    "pest_type": "aphid",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-10",
+    "field_id": "F3",
+    "pest_type": "spider_mite",
+    "severity": "low",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-11",
+    "field_id": "F3",
+    "pest_type": "aphid",
+    "severity": "medium",
+    "notes": "Auto-detected by AgroGuard sensor"
+  },
+  {
+    "date": "2026-05-12",
+    "field_id": "F3",
+    "pest_type": "none",
+    "severity": "none",
+    "notes": "Auto-detected by AgroGuard sensor"
+  }
+]

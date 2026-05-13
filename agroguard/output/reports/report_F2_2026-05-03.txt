@@ -1,0 +1,22 @@
+=== AGROGUARD INTERVENTION REPORT ===
+Date         : 2026-05-03
+Field        : F2
+Crop         : corn
+Trigger      : PEST_CONTROL_PLAN (Rule 2)
+Pest         : spider_mite (3 consecutive days detected)
+
+--- Pest History (last 7 days) ---
+2026-04-27 | F2 | aphid        | severity: low
+2026-04-28 | F2 | none         | severity: none
+2026-04-29 | F2 | none         | severity: none
+2026-04-30 | F2 | aphid        | severity: medium
+2026-05-01 | F2 | whitefly     | severity: high
+2026-05-02 | F2 | spider_mite  | severity: low
+2026-05-03 | F2 | aphid        | severity: low
+
+--- Intervention Plan ---
+Apply miticide. Increase humidity around crop.
+Next scheduled inspection: 2026-05-05
+
+Generated: 2026-05-13 17:39:40
+=====================================

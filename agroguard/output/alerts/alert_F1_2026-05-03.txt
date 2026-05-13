@@ -1,0 +1,10 @@
+=== AGROGUARD ALERT ===
+Date       : 2026-05-03
+Field      : F1
+Crop       : soybean
+Rule       : HIGH_RISK_ALERT (Rule 4)
+Severity   : CRITICAL
+Message    : High disease load (38.0%) + pest detected + high humidity (82.0%). Immediate action required.
+Action     : Apply fungicide + Apply targeted insecticide (pyrethroid class). Re-inspect in 48h. Isolate affected rows.
+Generated  : 2026-05-13 17:39:40
+=======================

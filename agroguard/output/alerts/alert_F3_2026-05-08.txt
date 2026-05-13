@@ -1,0 +1,10 @@
+=== AGROGUARD ALERT ===
+Date       : 2026-05-08
+Field      : F3
+Crop       : wheat
+Rule       : IRRIGATION_NEEDED (Rule 3)
+Severity   : MEDIUM
+Message    : Soil moisture at 18.0% with temp 34.0°C. Irrigation required.
+Action     : Activate irrigation system immediately. Re-check soil moisture in 6h.
+Generated  : 2026-05-13 17:39:40
+=======================

@@ -1,0 +1,22 @@
+=== AGROGUARD INTERVENTION REPORT ===
+Date         : 2026-04-25
+Field        : F2
+Crop         : corn
+Trigger      : PEST_CONTROL_PLAN (Rule 2)
+Pest         : aphid (3 consecutive days detected)
+
+--- Pest History (last 7 days) ---
+2026-04-19 | F2 | aphid        | severity: low
+2026-04-20 | F2 | none         | severity: none
+2026-04-21 | F2 | aphid        | severity: medium
+2026-04-22 | F2 | spider_mite  | severity: low
+2026-04-23 | F2 | aphid        | severity: medium
+2026-04-24 | F2 | aphid        | severity: high
+2026-04-25 | F2 | aphid        | severity: high
+
+--- Intervention Plan ---
+Apply neem oil or pyrethroid. Re-inspect in 48h.
+Next scheduled inspection: 2026-04-27
+
+Generated: 2026-05-13 17:39:40
+=====================================

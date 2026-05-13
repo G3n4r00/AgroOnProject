@@ -1,0 +1,72 @@
+[
+  {
+    "timestamp": "2026-05-13T17:39:40",
+    "field_id": "F1",
+    "rule_id": "INFESTATION_ALERT",
+    "severity": "HIGH",
+    "action_taken": "alert_file_created",
+    "file": "output\\alerts\\alert_F1_2026-05-03.txt",
+    "message": "Disease load at 38.0% \u2014 infestation threshold exceeded.",
+    "date": "2026-05-03"
+  },
+  {
+    "timestamp": "2026-05-13T17:39:40",
+    "field_id": "F1",
+    "rule_id": "HIGH_RISK_ALERT",
+    "severity": "CRITICAL",
+    "action_taken": "alert_file_created",
+    "file": "output\\alerts\\alert_F1_2026-05-03.txt",
+    "message": "High disease load (38.0%) + pest detected + high humidity (82.0%). Immediate action required.",
+    "date": "2026-05-03"
+  },
+  {
+    "timestamp": "2026-05-13T17:39:40",
+    "field_id": "F1",
+    "rule_id": "RECOVERY_NOTICE",
+    "severity": "LOW",
+    "action_taken": "recovery_notice_logged",
+    "file": "",
+    "message": "Disease levels recovered to 6.0%. No pests detected.",
+    "date": "2026-05-04"
+  },
+  {
+    "timestamp": "2026-05-13T17:39:40",
+    "field_id": "F2",
+    "rule_id": "PEST_CONTROL_PLAN",
+    "severity": "HIGH",
+    "action_taken": "report_created",
+    "file": "output\\reports\\report_F2_2026-04-25.txt",
+    "message": "Aphid detected for 3 consecutive days. Activate pest control plan.",
+    "date": "2026-04-25"
+  },
+  {
+    "timestamp": "2026-05-13T17:39:40",
+    "field_id": "F2",
+    "rule_id": "RECOVERY_NOTICE",
+    "severity": "LOW",
+    "action_taken": "recovery_notice_logged",
+    "file": "",
+    "message": "Disease levels recovered to 8.4%. No pests detected.",
+    "date": "2026-04-26"
+  },
+  {
+    "timestamp": "2026-05-13T17:39:40",
+    "field_id": "F2",
+    "rule_id": "PEST_CONTROL_PLAN",
+    "severity": "HIGH",
+    "action_taken": "report_created",
+    "file": "output\\reports\\report_F2_2026-05-03.txt",
+    "message": "Spider_mite detected for 3 consecutive days. Activate pest control plan.",
+    "date": "2026-05-03"
+  },
+  {
+    "timestamp": "2026-05-13T17:39:40",
+    "field_id": "F3",
+    "rule_id": "IRRIGATION_NEEDED",
+    "severity": "MEDIUM",
+    "action_taken": "alert_file_created",
+    "file": "output\\alerts\\alert_F3_2026-05-08.txt",
+    "message": "Soil moisture at 18.0% with temp 34.0\u00b0C. Irrigation required.",
+    "date": "2026-05-08"
+  }
+]

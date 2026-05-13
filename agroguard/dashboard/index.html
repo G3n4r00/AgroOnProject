@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroGuard — Monitoramento Agrícola</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0a1f0f;
+      --bg2:       #122b18;
+      --bg3:       #1a3820;
+      --amber:     #f5a623;
+      --amber-dim: rgba(245,166,35,0.25);
+      --text:      #e8e4d9;
+      --text-dim:  #9e9a8e;
+      --red:       #ef5350;
+      --orange:    #ff7043;
+      --yellow:    #ffd54f;
+      --green:     #4caf50;
+      --f1-color:  #4caf50;
+      --f2-color:  #f5a623;
+      --f3-color:  #ef5350;
+    }
+
+    html { font-size: 15px; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      min-height: 100vh;
+      padding-bottom: 3rem;
+    }
+
+    /* ── textura de ruído de fundo ─────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── layout ────────────────────────────────────────────────────── */
+    .page { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ── cabeçalho ─────────────────────────────────────────────────── */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 1.5rem;
+      border-bottom: 1px solid var(--amber);
+      position: sticky;
+      top: 0;
+      background: rgba(10,31,15,0.97);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .header-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--amber);
+      letter-spacing: -0.02em;
+    }
+    .header-center { text-align: center; }
+    #live-clock { font-size: 1.25rem; color: var(--text); letter-spacing: 0.08em; }
+    .header-meta { font-size: 0.7rem; color: var(--text-dim); margin-top: 0.2rem; }
+    .health-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 0.4rem 0.9rem;
+      border-radius: 4px;
+      border: 1px solid currentColor;
+      transition: color 0.4s, border-color 0.4s;
+    }
+    .health-badge.green  { color: var(--green); }
+    .health-badge.yellow { color: var(--yellow); }
+    .health-badge.red    { color: var(--red); }
+
+    /* ── título de seção ───────────────────────────────────────────── */
+    .section { margin-top: 2.2rem; }
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--amber);
+      border-bottom: 1px solid var(--amber-dim);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.2rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── cards dos talhões ─────────────────────────────────────────── */
+    .cards-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .field-card {
+      flex: 1;
+      min-width: 240px;
+      background: var(--bg2);
+      border: 1px solid var(--amber-dim);
+      border-left-width: 4px;
+      border-radius: 6px;
+      padding: 1rem 1.1rem 0.8rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .field-card:hover { background: var(--bg3); }
+    .field-card.border-red    { border-left-color: var(--red); }
+    .field-card.border-yellow { border-left-color: var(--yellow); }
+    .field-card.border-green  { border-left-color: var(--green); }
+
+    .card-title {
+      font-family: 'Fraunces', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--amber);
+      margin-bottom: 0.7rem;
+    }
+    .card-stat { display: flex; justify-content: space-between; font-size: 0.78rem; margin-bottom: 0.3rem; }
+    .card-stat-label { color: var(--text-dim); }
+    .card-stat-value { color: var(--text); }
+    .card-dt { font-size: 0.65rem; color: var(--text-dim); margin-bottom: 0.5rem; }
+    .big-number {
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1;
+      margin: 0.5rem 0 0.2rem;
+    }
+    .big-label { font-size: 0.68rem; color: var(--text-dim); margin-bottom: 0.7rem; }
+    .pest-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+    .pest-dot.active { background: var(--red); }
+    .pest-dot.none   { background: var(--green); }
+
+    .card-detail {
+      display: none;
+      margin-top: 0.8rem;
+      border-top: 1px solid var(--amber-dim);
+      padding-top: 0.7rem;
+      font-size: 0.72rem;
+    }
+    .card-detail.open { display: block; }
+    .card-detail-title { color: var(--amber); margin-bottom: 0.4rem; font-size: 0.75rem; }
+    .log-mini-row { color: var(--text-dim); margin-bottom: 0.25rem; line-height: 1.4; }
+    .sev-critical { color: var(--red); }
+    .sev-high     { color: var(--orange); }
+    .sev-medium   { color: var(--yellow); }
+    .sev-low      { color: var(--green); }
+
+    /* ── sparkline ─────────────────────────────────────────────────── */
+    .sparkline-wrap { margin-top: 0.6rem; }
+    .sparkline-label { font-size: 0.65rem; color: var(--text-dim); margin-bottom: 0.2rem; }
+    svg.sparkline { display: block; width: 100%; height: 60px; overflow: visible; }
+
+    /* ── tabela de alertas ─────────────────────────────────────────── */
+    .alert-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    .alert-table th {
+      text-align: left;
+      color: var(--text-dim);
+      border-bottom: 1px solid var(--amber-dim);
+      padding: 0.4rem 0.6rem;
+      font-weight: 400;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .alert-table td { padding: 0.5rem 0.6rem; border-bottom: 1px solid rgba(245,166,35,0.08); vertical-align: top; }
+    .alert-table tr:last-child td { border-bottom: none; }
+    .sev-badge {
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+      font-size: 0.68rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .sev-badge.CRITICAL { background: rgba(239,83,80,0.18);  color: var(--red);    border: 1px solid rgba(239,83,80,0.4); }
+    .sev-badge.HIGH     { background: rgba(255,112,67,0.15); color: var(--orange); border: 1px solid rgba(255,112,67,0.35); }
+    .sev-badge.MEDIUM   { background: rgba(255,213,79,0.13); color: var(--yellow); border: 1px solid rgba(255,213,79,0.3); }
+    .sev-badge.LOW      { background: rgba(76,175,80,0.13);  color: var(--green);  border: 1px solid rgba(76,175,80,0.3); }
+    .sev-badge.CRITICAL { animation: pulse-crit 2s ease-in-out infinite; }
+
+    @keyframes pulse-crit {
+      0%,100% { box-shadow: 0 0 0 0 rgba(239,83,80,0); }
+      50%      { box-shadow: 0 0 0 5px rgba(239,83,80,0.25); }
+    }
+
+    .alert-message { color: var(--text-dim); font-size: 0.72rem; max-width: 440px; line-height: 1.5; }
+
+    /* ── tabela de regras ──────────────────────────────────────────── */
+    .rules-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    .rules-table th {
+      text-align: left;
+      color: var(--text-dim);
+      border-bottom: 1px solid var(--amber-dim);
+      padding: 0.4rem 0.6rem;
+      font-weight: 400;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .rules-table td { padding: 0.55rem 0.6rem; border-bottom: 1px solid rgba(245,166,35,0.08); }
+    .rules-table tr:last-child td { border-bottom: none; }
+    .rule-id { color: var(--amber); font-size: 0.72rem; }
+    .status-triggered { color: var(--amber); }
+    .status-inactive  { color: var(--text-dim); }
+
+    /* ── gráfico ───────────────────────────────────────────────────── */
+    .chart-wrap {
+      background: var(--bg2);
+      border: 1px solid var(--amber-dim);
+      border-radius: 6px;
+      padding: 1rem 1rem 0.8rem;
+      position: relative;
+      overflow: visible;
+    }
+    svg#disease-chart { display: block; width: 100%; overflow: visible; }
+    .chart-tooltip {
+      position: absolute;
+      background: var(--bg3);
+      border: 1px solid var(--amber-dim);
+      border-radius: 4px;
+      padding: 0.4rem 0.7rem;
+      font-size: 0.72rem;
+      pointer-events: none;
+      display: none;
+      z-index: 50;
+      line-height: 1.7;
+      min-width: 180px;
+    }
+    .tooltip-date { color: var(--amber); font-size: 0.7rem; margin-bottom: 0.2rem; }
+    .tt-f1 { color: var(--f1-color); }
+    .tt-f2 { color: var(--f2-color); }
+    .tt-f3 { color: var(--f3-color); }
+
+    /* ── painel de relatórios ──────────────────────────────────────── */
+    .reports-list { display: flex; flex-direction: column; gap: 0.6rem; }
+    .report-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg2);
+      border: 1px solid var(--amber-dim);
+      border-radius: 5px;
+      padding: 0.6rem 1rem;
+      font-size: 0.78rem;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .report-name { color: var(--text); font-size: 0.75rem; }
+    .report-meta { color: var(--text-dim); font-size: 0.7rem; }
+    .download-link {
+      color: var(--bg);
+      background: var(--amber);
+      padding: 0.25rem 0.7rem;
+      border-radius: 3px;
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .download-link:hover { background: #e6941a; }
+
+    /* ── estado de erro ────────────────────────────────────────────── */
+    .load-error {
+      background: rgba(239,83,80,0.1);
+      border: 1px solid rgba(239,83,80,0.35);
+      border-radius: 5px;
+      padding: 1rem 1.2rem;
+      color: var(--red);
+      font-size: 0.82rem;
+      margin: 1rem 0;
+    }
+    .loading { color: var(--text-dim); font-size: 0.82rem; padding: 0.8rem 0; }
+
+    /* ── controles da simulação ao vivo ────────────────────────────── */
+    #spike-btn {
+      background: transparent;
+      border: 1px solid var(--amber);
+      color: var(--amber);
+      padding: 4px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-family: 'DM Mono', monospace;
+      white-space: nowrap;
+    }
+    #spike-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    #spike-btn:hover:not(:disabled) { background: rgba(245,166,35,0.13); }
+
+    #speed-select {
+      background: var(--bg2);
+      border: 1px solid var(--amber-dim);
+      color: var(--text-dim);
+      padding: 3px 7px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      cursor: pointer;
+    }
+    #speed-select:focus { outline: 1px solid var(--amber); }
+
+    #last-updated {
+      font-size: 0.68rem;
+      padding: 2px 6px;
+      border-radius: 3px;
+      transition: color 0.5s;
+    }
+    #last-updated.fresh { color: var(--amber); }
+    #last-updated.stale { color: var(--text-dim); }
+
+    /* ── animação de ponto mais recente no gráfico ─────────────────── */
+    @keyframes fadePoint {
+      from { opacity: 1; r: 6; }
+      to   { opacity: 0; r: 2; }
+    }
+    .newest-point { animation: fadePoint 2s ease-out forwards; }
+
+    /* ── badge de contagem de alertas ──────────────────────────────── */
+    #alert-count-badge {
+      display: inline-block;
+      background: rgba(239,83,80,0.18);
+      color: var(--red);
+      border: 1px solid rgba(239,83,80,0.4);
+      border-radius: 10px;
+      font-size: 0.68rem;
+      padding: 1px 7px;
+      margin-left: 8px;
+      font-family: 'DM Mono', monospace;
+      transition: transform 0.2s;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Cabeçalho ──────────────────────────────────────────────────── -->
+<header>
+  <div class="header-title">&#127807; AgroGuard</div>
+  <div class="header-center">
+    <div id="live-clock">--:--:--</div>
+    <div class="header-meta">
+      Última atualização <span id="last-updated" class="stale">—</span>
+      &nbsp;|&nbsp; Sincronizado em: <span id="last-refresh">—</span>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:0.7rem;flex-wrap:wrap;justify-content:flex-end">
+    <select id="speed-select" onchange="updateSpeed(this.value)"
+      title="Para mudar a velocidade, reinicie o simulador com --speed N">
+      <option value="1">1× normal</option>
+      <option value="2">2× rápido</option>
+      <option value="5">5× muito rápido</option>
+      <option value="10">10× ultra</option>
+    </select>
+    <button id="spike-btn" onclick="triggerSpike()">&#128308; Acionar Pico</button>
+    <div id="health-badge" class="health-badge green">Índice de Saúde: —/100</div>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- ── Cards dos Talhões ─────────────────────────────────────────── -->
+  <section class="section">
+    <div class="section-title">Status dos Talhões</div>
+    <div class="cards-row" id="field-cards">
+      <div class="loading">Carregando dados do campo…</div>
+    </div>
+  </section>
+
+  <!-- ── Alertas Ativos ────────────────────────────────────────────── -->
+  <section class="section">
+    <div class="section-title">Alertas Ativos <span id="alert-count-badge">0</span></div>
+    <div id="alerts-wrap">
+      <div class="loading">Carregando alertas…</div>
+    </div>
+  </section>
+
+  <!-- ── Regras de Decisão ─────────────────────────────────────────── -->
+  <section class="section">
+    <div class="section-title">Regras de Decisão</div>
+    <table class="rules-table">
+      <thead>
+        <tr>
+          <th>Regra</th>
+          <th>Condição</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="rules-tbody">
+        <tr><td colspan="3" class="loading">Carregando…</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ── Gráfico de Evolução da Doença ─────────────────────────────── -->
+  <section class="section">
+    <div class="section-title">Evolução da Doença — 30 dias</div>
+    <div class="chart-wrap" id="chart-wrap">
+      <svg id="disease-chart" height="270"></svg>
+      <div class="chart-tooltip" id="chart-tooltip"></div>
+    </div>
+  </section>
+
+  <!-- ── Relatórios Gerados ─────────────────────────────────────────── -->
+  <section class="section">
+    <div class="section-title">Relatórios Gerados</div>
+    <div class="reports-list" id="reports-list">
+      <div class="loading">Carregando relatórios…</div>
+    </div>
+  </section>
+
+</div><!-- /page -->
+
+<script>
+// ════════════════════════════════════════════════════════════════════
+//  Estado do polling ao vivo
+// ════════════════════════════════════════════════════════════════════
+let lastRowCount   = 0;
+let lastAlertCount = 0;
+let lastRefresh    = Date.now();
+
+// ════════════════════════════════════════════════════════════════════
+//  Utilitários
+// ════════════════════════════════════════════════════════════════════
+
+function parseCSV(text) {
+  const lines = text.trim().split('\n');
+  const headers = lines[0].split(',').map(h => h.trim());
+  return lines.slice(1).map(line => {
+    const vals = line.split(',');
+    return Object.fromEntries(headers.map((h, i) => [h, (vals[i] || '').trim()]));
+  });
+}
+
+function pad2(n) { return String(n).padStart(2, '0'); }
+
+function farmHealthScore(log) {
+  let score = 100;
+  for (const e of log) {
+    if      (e.severity === 'CRITICAL') score -= 5;
+    else if (e.severity === 'HIGH')     score -= 2;
+    else if (e.severity === 'MEDIUM')   score -= 1;
+    else if (e.severity === 'LOW')      score += 1;
+  }
+  return Math.max(0, score);
+}
+
+function sevClass(sev) {
+  const m = { CRITICAL:'sev-critical', HIGH:'sev-high', MEDIUM:'sev-medium', LOW:'sev-low' };
+  return m[sev] || 'sev-low';
+}
+
+function borderClass(field, log) {
+  const entries = log.filter(e => e.field_id === field);
+  if (entries.some(e => e.severity === 'CRITICAL' || e.severity === 'HIGH')) return 'border-red';
+  if (entries.some(e => e.severity === 'MEDIUM')) return 'border-yellow';
+  return 'border-green';
+}
+
+// Formata "2025-05-13 14:32:05" → "13/05/2025 às 14:32:05"
+// Formata "2025-05-13"          → "13/05/2025"
+function formatDatetime(dtStr) {
+  if (!dtStr) return '—';
+  const parts = dtStr.split(' ');
+  const [y, m, d] = parts[0].split('-');
+  if (parts.length < 2) return `${d}/${m}/${y}`;
+  return `${d}/${m}/${y} às ${parts[1]}`;
+}
+
+// Rótulo para o eixo X do gráfico: hora se hoje, data se outro dia
+function xAxisLabel(dtStr) {
+  if (!dtStr) return '';
+  const [datePart, timePart] = dtStr.split(' ');
+  const today = new Date().toISOString().slice(0, 10);
+  if (datePart === today) {
+    return timePart ? timePart.slice(0, 5) : datePart.slice(5);
+  }
+  const [, m, d] = datePart.split('-');
+  return `${d}/${m}`;
+}
+
+// Tradução de nomes de severidade
+function sevLabel(sev) {
+  const m = { CRITICAL: 'CRÍTICO', HIGH: 'ALTO', MEDIUM: 'MÉDIO', LOW: 'BAIXO' };
+  return m[sev] || sev;
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Relógio ao vivo
+// ════════════════════════════════════════════════════════════════════
+function startClock() {
+  function tick() {
+    const now = new Date();
+    document.getElementById('live-clock').textContent =
+      `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Carregamento de dados
+// ════════════════════════════════════════════════════════════════════
+async function loadData() {
+  const ts = Date.now();
+  let readings = [], log = [];
+
+  try {
+    const csvText = await fetch('../data/daily_readings.csv?t=' + ts).then(r => {
+      if (!r.ok) throw new Error(`Falha ao buscar CSV: ${r.status}`);
+      return r.text();
+    });
+    readings = parseCSV(csvText);
+  } catch (err) {
+    showError('field-cards', 'Não foi possível carregar data/daily_readings.csv — execute main.py --regenerate-data primeiro. ' + err.message);
+  }
+
+  try {
+    log = await fetch('../output/action_log.json?t=' + ts).then(r => {
+      if (!r.ok) throw new Error(`Falha ao buscar log: ${r.status}`);
+      return r.json();
+    });
+  } catch (err) {
+    showError('alerts-wrap', 'Não foi possível carregar output/action_log.json — execute main.py primeiro. ' + err.message);
+  }
+
+  lastRefresh = Date.now();
+  const now = new Date(lastRefresh);
+  document.getElementById('last-refresh').textContent =
+    `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+
+  // Mostra a data/hora da leitura mais recente como indicador de atualização
+  if (readings.length) {
+    const latest = readings[readings.length - 1];
+    const dtStr  = latest.datetime || latest.date || '';
+    const el = document.getElementById('last-updated');
+    if (el) {
+      el.textContent = formatDatetime(dtStr);
+      el.className   = 'fresh';
+    }
+  }
+
+  return { readings, log };
+}
+
+function showError(containerId, msg) {
+  const el = document.getElementById(containerId);
+  if (el) el.innerHTML = `<div class="load-error">${msg}</div>`;
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Badge de saúde
+// ════════════════════════════════════════════════════════════════════
+function renderHealthBadge(log) {
+  const score = farmHealthScore(log);
+  const badge = document.getElementById('health-badge');
+  badge.textContent = `Índice de Saúde: ${score}/100`;
+  badge.className   = 'health-badge ' + (score >= 71 ? 'green' : score >= 41 ? 'yellow' : 'red');
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Cards dos Talhões
+// ════════════════════════════════════════════════════════════════════
+function renderFieldCards(readings, log) {
+  const fields  = ['F1', 'F2', 'F3'];
+  const cropPT  = { F1: 'soja', F2: 'milho', F3: 'trigo' };
+  const container = document.getElementById('field-cards');
+  container.innerHTML = '';
+
+  fields.forEach(fid => {
+    const fieldRows = readings
+      .filter(r => r.field_id === fid)
+      .sort((a, b) => (a.datetime || a.date || '') < (b.datetime || b.date || '') ? -1 : 1);
+
+    if (!fieldRows.length) return;
+    const latest = fieldRows[fieldRows.length - 1];
+    const last7  = fieldRows.slice(-7);
+
+    const bClass     = borderClass(fid, log);
+    const pestActive = latest.pest_type !== 'none';
+    const dotClass   = pestActive ? 'active' : 'none';
+    const pestLabel  = pestActive ? latest.pest_type : 'nenhuma';
+    const irrStatus  = latest.irrigation_active === 'True' ? 'Ativa' : 'Inativa';
+    const lastDt     = formatDatetime(latest.datetime || latest.date || '');
+
+    const fieldLog = log
+      .filter(e => e.field_id === fid)
+      .sort((a, b) => {
+        const sOrder = { CRITICAL: 0, HIGH: 1, MEDIUM: 2, LOW: 3 };
+        return (sOrder[a.severity] ?? 9) - (sOrder[b.severity] ?? 9)
+            || ((b.event_datetime || b.date || '') > (a.event_datetime || a.date || '') ? 1 : -1);
+      })
+      .slice(0, 5);
+
+    const logHtml = fieldLog.length
+      ? fieldLog.map(e =>
+          `<div class="log-mini-row"><span class="${sevClass(e.severity)}">[${sevLabel(e.severity)}]</span> ${formatDatetime(e.event_datetime || e.date || '')} — ${e.rule_id}</div>`
+        ).join('')
+      : '<div class="log-mini-row" style="color:var(--green)">Sem alertas registrados.</div>';
+
+    const card = document.createElement('div');
+    card.className = `field-card ${bClass}`;
+    card.innerHTML = `
+      <div class="card-title">${fid} &mdash; ${cropPT[fid]}</div>
+      <div class="card-dt">Última leitura: ${lastDt}</div>
+      <div class="big-number">${parseFloat(latest.diseased_leaves_pct).toFixed(1)}%</div>
+      <div class="big-label">folhas doentes</div>
+      <div class="card-stat">
+        <span class="card-stat-label">Praga</span>
+        <span class="card-stat-value"><span class="pest-dot ${dotClass}"></span>${pestLabel}</span>
+      </div>
+      <div class="card-stat">
+        <span class="card-stat-label">Umidade do Solo</span>
+        <span class="card-stat-value">${parseFloat(latest.soil_moisture_pct).toFixed(1)}%</span>
+      </div>
+      <div class="card-stat">
+        <span class="card-stat-label">Irrigação</span>
+        <span class="card-stat-value">${irrStatus}</span>
+      </div>
+      <div class="sparkline-wrap">
+        <div class="sparkline-label">Doença % — últimos 7 registros</div>
+        ${buildSparkline(last7, fid)}
+      </div>
+      <div class="card-detail" id="detail-${fid}">
+        <div class="card-detail-title">Últimos alertas de ${fid}:</div>
+        ${logHtml}
+      </div>
+    `;
+
+    card.addEventListener('click', () => {
+      document.getElementById(`detail-${fid}`).classList.toggle('open');
+    });
+
+    container.appendChild(card);
+  });
+}
+
+function buildSparkline(rows, fid) {
+  const colorMap = { F1: 'var(--f1-color)', F2: 'var(--f2-color)', F3: 'var(--f3-color)' };
+  const color    = colorMap[fid] || 'var(--amber)';
+  const vals     = rows.map(r => Math.min(100, Math.max(0, parseFloat(r.diseased_leaves_pct) || 0)));
+  if (!vals.length) return '';
+
+  const W = 200, H = 60, PAD = 4;
+  const xStep = (W - PAD * 2) / Math.max(vals.length - 1, 1);
+
+  const points = vals.map((v, i) => {
+    const x = PAD + i * xStep;
+    const y = H - PAD - (v / 100) * (H - PAD * 2);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+
+  const threshY = H - PAD - (30 / 100) * (H - PAD * 2);
+
+  return `
+    <svg class="sparkline" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+      <line x1="${PAD}" y1="${threshY.toFixed(1)}" x2="${W - PAD}" y2="${threshY.toFixed(1)}"
+            stroke="rgba(239,83,80,0.35)" stroke-width="1" stroke-dasharray="3,3" />
+      <polyline points="${points}"
+        fill="none" stroke="${color}" stroke-width="1.8"
+        stroke-linejoin="round" stroke-linecap="round" />
+    </svg>`;
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Tabela de Alertas
+// ════════════════════════════════════════════════════════════════════
+function renderAlertsTable(log) {
+  const container = document.getElementById('alerts-wrap');
+  const badge     = document.getElementById('alert-count-badge');
+  if (badge) badge.textContent = log.length;
+
+  if (!log.length) {
+    container.innerHTML = '<div style="color:var(--text-dim);font-size:0.8rem;padding:0.5rem 0">Nenhum alerta registrado.</div>';
+    return;
+  }
+
+  const sevOrder = { CRITICAL: 0, HIGH: 1, MEDIUM: 2, LOW: 3 };
+  const sorted   = [...log].sort((a, b) => {
+    const sd = (sevOrder[a.severity] ?? 9) - (sevOrder[b.severity] ?? 9);
+    return sd !== 0 ? sd : ((b.event_datetime || '') > (a.event_datetime || '') ? 1 : -1);
+  });
+
+  const rows = sorted.map(e => `
+    <tr>
+      <td><span class="sev-badge ${e.severity}">${sevLabel(e.severity)}</span></td>
+      <td style="white-space:nowrap">${formatDatetime(e.event_datetime || e.date || '')}</td>
+      <td>${e.field_id}</td>
+      <td style="color:var(--amber);font-size:0.72rem">${e.rule_id}</td>
+      <td class="alert-message">${e.message || '—'}</td>
+    </tr>
+  `).join('');
+
+  container.innerHTML = `
+    <table class="alert-table">
+      <thead>
+        <tr>
+          <th>Severidade</th><th>Data e Hora</th><th>Talhão</th><th>Regra</th><th>Mensagem</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>`;
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Tabela de Regras de Decisão
+// ════════════════════════════════════════════════════════════════════
+function renderRulesTable(log) {
+  const triggeredRules = new Set(log.map(e => e.rule_id));
+
+  const rules = [
+    { id: 'INFESTATION_ALERT', label: 'Regra 1 — INFESTATION_ALERT', cond: 'Doença > 30%' },
+    { id: 'PEST_CONTROL_PLAN', label: 'Regra 2 — PEST_CONTROL_PLAN', cond: 'Mesma praga por 3+ dias' },
+    { id: 'IRRIGATION_NEEDED', label: 'Regra 3 — IRRIGATION_NEEDED', cond: 'Umidade baixa + temperatura alta' },
+    { id: 'HIGH_RISK_ALERT',   label: 'Regra 4 — HIGH_RISK_ALERT',   cond: 'Doença + praga + umidade elevada' },
+    { id: 'RECOVERY_NOTICE',   label: 'Regra 5 — RECOVERY_NOTICE',   cond: 'Doença normalizada' },
+  ];
+
+  document.getElementById('rules-tbody').innerHTML = rules.map(r => {
+    const fired      = triggeredRules.has(r.id);
+    const statusHtml = fired
+      ? `<span class="status-triggered">&#10003; Acionado</span>`
+      : `<span class="status-inactive">— Inativo</span>`;
+    return `<tr>
+      <td class="rule-id">${r.label}</td>
+      <td style="color:var(--text-dim);font-size:0.74rem">${r.cond}</td>
+      <td>${statusHtml}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Gráfico de Evolução da Doença (SVG vanilla JS)
+// ════════════════════════════════════════════════════════════════════
+function renderDiseaseChart(readings, showNewPoints = false) {
+  const svg     = document.getElementById('disease-chart');
+  const wrap    = document.getElementById('chart-wrap');
+  const tooltip = document.getElementById('chart-tooltip');
+
+  const W = svg.parentElement.clientWidth - 32 || 700;
+  const H = 250;
+  const PAD_L = 44, PAD_R = 24, PAD_T = 30, PAD_B = 36;
+  const plotW = W - PAD_L - PAD_R;
+  const plotH = H - PAD_T - PAD_B;
+
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('width',  W);
+  svg.setAttribute('height', H);
+
+  const fields   = ['F1', 'F2', 'F3'];
+  const colorMap = { F1: '#4caf50', F2: '#f5a623', F3: '#ef5350' };
+  const labelPT  = { F1: 'Talhão F1', F2: 'Talhão F2', F3: 'Talhão F3' };
+
+  // Agrupa leituras por talhão
+  const byField = {};
+  fields.forEach(f => { byField[f] = []; });
+  readings.forEach(r => { if (byField[r.field_id]) byField[r.field_id].push(r); });
+  fields.forEach(f => byField[f].sort((a, b) => (a.datetime || a.date || '') < (b.datetime || b.date || '') ? -1 : 1));
+
+  // Coleta todos os instantes únicos
+  const dtSet = new Set();
+  readings.forEach(r => { const dt = r.datetime || r.date; if (dt) dtSet.add(dt); });
+  const datetimes = [...dtSet].sort();
+  const n = datetimes.length;
+  if (!n) return;
+
+  const dtIndex = {};
+  datetimes.forEach((d, i) => { dtIndex[d] = i; });
+
+  // Monta arrays de valores por talhão
+  const fieldData = {};
+  fields.forEach(f => {
+    const arr = new Array(n).fill(null);
+    byField[f].forEach(r => {
+      const i = dtIndex[r.datetime || r.date];
+      if (i !== undefined) arr[i] = parseFloat(r.diseased_leaves_pct);
+    });
+    fieldData[f] = arr;
+  });
+
+  function xPos(i) { return PAD_L + (i / Math.max(n - 1, 1)) * plotW; }
+  function yPos(v) { return PAD_T + plotH - (Math.min(100, Math.max(0, v)) / 100) * plotH; }
+
+  let html = '';
+
+  // Linhas de grade horizontais + rótulos do eixo Y
+  [0, 25, 50, 75, 100].forEach(v => {
+    const y = yPos(v);
+    html += `<line x1="${PAD_L}" y1="${y.toFixed(1)}" x2="${PAD_L + plotW}" y2="${y.toFixed(1)}"
+      stroke="rgba(255,255,255,0.06)" stroke-width="1" />`;
+    html += `<text x="${PAD_L - 6}" y="${(y + 4).toFixed(1)}" text-anchor="end"
+      fill="#9e9a8e" font-size="10" font-family="DM Mono, monospace">${v}</text>`;
+  });
+
+  // Rótulo do eixo Y
+  html += `<text x="10" y="${(PAD_T + plotH / 2).toFixed(1)}" text-anchor="middle"
+    fill="#9e9a8e" font-size="9" font-family="DM Mono, monospace"
+    transform="rotate(-90,10,${(PAD_T + plotH / 2).toFixed(1)})">Folhas doentes (%)</text>`;
+
+  // Linha limite de alerta (y=30)
+  const threshY = yPos(30);
+  html += `<line x1="${PAD_L}" y1="${threshY.toFixed(1)}" x2="${PAD_L + plotW}" y2="${threshY.toFixed(1)}"
+    stroke="rgba(239,83,80,0.5)" stroke-width="1" stroke-dasharray="5,4" />`;
+  html += `<text x="${PAD_L + plotW + 4}" y="${(threshY + 4).toFixed(1)}"
+    fill="rgba(239,83,80,0.8)" font-size="9" font-family="DM Mono, monospace">Limite de alerta</text>`;
+
+  // Rótulos do eixo X (cada 5 instantes)
+  datetimes.forEach((dt, i) => {
+    if (i % 5 !== 0) return;
+    const x     = xPos(i);
+    const label = xAxisLabel(dt);
+    html += `<text x="${x.toFixed(1)}" y="${(H - 6).toFixed(1)}" text-anchor="middle"
+      fill="#9e9a8e" font-size="9" font-family="DM Mono, monospace">${label}</text>`;
+  });
+
+  // Linha base do eixo X
+  html += `<line x1="${PAD_L}" y1="${PAD_T + plotH}" x2="${PAD_L + plotW}" y2="${PAD_T + plotH}"
+    stroke="rgba(255,255,255,0.12)" stroke-width="1" />`;
+
+  // Polilinhas por talhão
+  fields.forEach(f => {
+    const vals = fieldData[f];
+    const pts  = vals
+      .map((v, i) => v !== null ? `${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}` : null)
+      .filter(Boolean);
+    if (!pts.length) return;
+    html += `<polyline points="${pts.join(' ')}" fill="none"
+      stroke="${colorMap[f]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"
+      opacity="0.9" data-field="${f}" />`;
+  });
+
+  // Círculos animados no ponto mais recente (ao vivo)
+  if (showNewPoints) {
+    fields.forEach(f => {
+      const vals    = fieldData[f];
+      const lastIdx = vals.reduce((acc, v, i) => v !== null ? i : acc, -1);
+      if (lastIdx < 0) return;
+      const cx = xPos(lastIdx).toFixed(1);
+      const cy = yPos(vals[lastIdx]).toFixed(1);
+      html += `<circle cx="${cx}" cy="${cy}" r="6" fill="${colorMap[f]}"
+        class="newest-point" opacity="1" />`;
+    });
+  }
+
+  // Legenda (canto superior direito)
+  fields.forEach((f, i) => {
+    const lx = PAD_L + plotW - 130 + i * 46;
+    const ly = PAD_T - 14;
+    html += `<rect x="${lx}" y="${ly - 7}" width="10" height="10" rx="2" fill="${colorMap[f]}" />`;
+    html += `<text x="${lx + 13}" y="${ly + 2}" fill="${colorMap[f]}" font-size="10"
+      font-family="DM Mono, monospace">${labelPT[f]}</text>`;
+  });
+
+  // Área de interação invisível para o tooltip
+  html += `<rect id="chart-hover-area" x="${PAD_L}" y="${PAD_T}" width="${plotW}" height="${plotH}"
+    fill="transparent" cursor="crosshair" />`;
+
+  svg.innerHTML = html;
+
+  // Lógica do tooltip
+  function onMove(evt) {
+    const rect = svg.getBoundingClientRect();
+    const mx   = evt.clientX - rect.left - PAD_L;
+    const frac = Math.min(1, Math.max(0, mx / plotW));
+    const idx  = Math.round(frac * (n - 1));
+    if (idx < 0 || idx >= n) { tooltip.style.display = 'none'; return; }
+
+    const dt  = datetimes[idx];
+    const f1v = fieldData['F1'][idx];
+    const f2v = fieldData['F2'][idx];
+    const f3v = fieldData['F3'][idx];
+    tooltip.innerHTML = `
+      <div class="tooltip-date">${formatDatetime(dt)}</div>
+      <div class="tt-f1">F1 (soja):  ${f1v !== null ? f1v.toFixed(1) + '%' : '—'}</div>
+      <div class="tt-f2">F2 (milho): ${f2v !== null ? f2v.toFixed(1) + '%' : '—'}</div>
+      <div class="tt-f3">F3 (trigo): ${f3v !== null ? f3v.toFixed(1) + '%' : '—'}</div>
+    `;
+
+    const tx = evt.clientX - wrap.getBoundingClientRect().left + 12;
+    const ty = evt.clientY - wrap.getBoundingClientRect().top - 20;
+    tooltip.style.left    = `${Math.min(tx, W - 200)}px`;
+    tooltip.style.top     = `${Math.max(0, ty)}px`;
+    tooltip.style.display = 'block';
+  }
+
+  svg.addEventListener('mousemove', onMove);
+  svg.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; });
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Painel de Relatórios
+// ════════════════════════════════════════════════════════════════════
+function renderReports(log) {
+  const container    = document.getElementById('reports-list');
+  const reportEntries = log.filter(e => e.action_taken === 'relatorio_criado' || e.action_taken === 'report_created');
+
+  if (!reportEntries.length) {
+    container.innerHTML = '<div style="color:var(--text-dim);font-size:0.8rem">Nenhum relatório de intervenção gerado ainda.</div>';
+    return;
+  }
+
+  container.innerHTML = reportEntries.map(e => {
+    const filename = e.file ? e.file.split('/').pop().replace('\\', '/').split('/').pop() : `report_${e.field_id}_${(e.event_datetime || e.date || '').split(' ')[0]}.txt`;
+    const href     = `../output/reports/${filename}`;
+    const evDt     = formatDatetime(e.event_datetime || e.date || '');
+    return `
+      <div class="report-row">
+        <div>
+          <div class="report-name">${filename}</div>
+          <div class="report-meta">Talhão: ${e.field_id} &nbsp;|&nbsp; Data e hora: ${evDt} &nbsp;|&nbsp; Regra: ${e.rule_id}</div>
+        </div>
+        <a class="download-link" href="${href}" download="${filename}">Baixar</a>
+      </div>`;
+  }).join('');
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Renderização principal
+// ════════════════════════════════════════════════════════════════════
+async function renderDashboard(preReadings, preLog, showNewPoints = false) {
+  let readings = preReadings, log = preLog;
+  if (!readings || !log) {
+    const data = await loadData();
+    readings   = data.readings;
+    log        = data.log;
+  }
+  renderHealthBadge(log);
+  renderFieldCards(readings, log);
+  renderAlertsTable(log);
+  renderRulesTable(log);
+  if (readings.length) renderDiseaseChart(readings, showNewPoints);
+  renderReports(log);
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Polling ao vivo
+// ════════════════════════════════════════════════════════════════════
+function startPolling() {
+  setInterval(async () => {
+    const ts      = Date.now();
+    const csvText = await fetch('../data/daily_readings.csv?t=' + ts)
+      .then(r => r.text()).catch(() => null);
+    const logData = await fetch('../output/action_log.json?t=' + ts)
+      .then(r => r.json()).catch(() => []);
+
+    if (!csvText) return;
+    const readings     = parseCSV(csvText);
+    const newRowCount  = readings.length;
+    const newAlertCount = logData.length;
+
+    if (newRowCount !== lastRowCount || newAlertCount !== lastAlertCount) {
+      const showNew = newRowCount > lastRowCount;
+
+      lastRefresh = Date.now();
+      const now   = new Date(lastRefresh);
+      document.getElementById('last-refresh').textContent =
+        `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
+
+      // Atualiza indicador de última atualização com hora da leitura mais recente
+      if (readings.length) {
+        const latestDt = readings[readings.length - 1].datetime || readings[readings.length - 1].date || '';
+        const el = document.getElementById('last-updated');
+        if (el) { el.textContent = formatDatetime(latestDt); el.className = 'fresh'; }
+      }
+
+      renderDashboard(readings, logData, showNew);
+
+      if (newAlertCount > lastAlertCount) {
+        flashAlertBadge();
+        if (logData.length && logData[logData.length - 1]?.severity === 'CRITICAL') {
+          playAlertSound();
+        }
+      }
+      lastRowCount   = newRowCount;
+      lastAlertCount = newAlertCount;
+    }
+  }, 5000);
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Contador de "última atualização" (envelhece os segundos)
+// ════════════════════════════════════════════════════════════════════
+function startLastUpdatedCounter() {
+  setInterval(() => {
+    const el = document.getElementById('last-updated');
+    if (!el || el.className === 'fresh') return;
+    const secs = Math.floor((Date.now() - lastRefresh) / 1000);
+    if (secs > 30) el.className = 'stale';
+  }, 5000);
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Flash do badge de alertas
+// ════════════════════════════════════════════════════════════════════
+function flashAlertBadge() {
+  const badge = document.getElementById('alert-count-badge');
+  if (!badge) return;
+  badge.style.transform = 'scale(1.4)';
+  setTimeout(() => { badge.style.transform = 'scale(1)'; }, 200);
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Som de alerta (Web Audio API)
+// ════════════════════════════════════════════════════════════════════
+function playAlertSound() {
+  try {
+    const ctx  = new (window.AudioContext || window.webkitAudioContext)();
+    const osc  = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.frequency.setValueAtTime(880, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.3);
+    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+    osc.start(ctx.currentTime);
+    osc.stop(ctx.currentTime + 0.4);
+  } catch (e) { /* contexto de áudio não disponível */ }
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Botão "Acionar Pico"
+// ════════════════════════════════════════════════════════════════════
+async function triggerSpike() {
+  // Sinaliza ao motor ao vivo que um pico deve ser injetado
+  await fetch('../output/.spike_trigger_request?t=' + Date.now()).catch(() => {});
+  localStorage.setItem('spike_requested', Date.now());
+
+  const btn = document.getElementById('spike-btn');
+  if (!btn) return;
+  btn.textContent = '⏳ Injetando…';
+  btn.disabled    = true;
+  setTimeout(() => {
+    btn.textContent = '🔴 Acionar Pico';
+    btn.disabled    = false;
+  }, 6000);
+}
+
+// ════════════════════════════════════════════════════════════════════
+//  Seletor de velocidade (cosmético — velocidade real via --speed)
+// ════════════════════════════════════════════════════════════════════
+function updateSpeed(multiplier) {
+  localStorage.setItem('sim_speed', multiplier);
+}
+
+startClock();
+startLastUpdatedCounter();
+renderDashboard().then(() => {
+  startPolling();
+});
+</script>
+</body>
+</html>
